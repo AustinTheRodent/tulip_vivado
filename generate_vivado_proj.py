@@ -3,6 +3,12 @@
 import os
 import sys
 
+def make_gitignore(path):
+  f = open(path+"/.gitignore", "w")
+  f.write("*\n")
+  f.close()
+
+
 def remove_dir(path):
 
   if not os.path.isdir(path):
@@ -37,18 +43,18 @@ if __name__ == "__main__":
     os.system("find . -iname \"*.log\" | xargs rm -f")
     quit()
 
-  sys.path.append(TULIP+"tools/scripts/")
+  sys.path.append(TULIP+"tulip_tools/scripts/")
   import get_bd_sources
 
   if os.path.isdir(SCRIPT_DIR + "setup_products/"):
     remove_dir(SCRIPT_DIR + "setup_products/")
-
   os.makedirs(SCRIPT_DIR + "setup_products/")
+  make_gitignore(SCRIPT_DIR + "setup_products/")
 
   if os.path.isdir(SCRIPT_DIR + "proj_dir/"):
     remove_dir(SCRIPT_DIR + "proj_dir/")
-
   os.makedirs(SCRIPT_DIR + "proj_dir/")
+  make_gitignore(SCRIPT_DIR + "proj_dir/")
 
   flat_list = get_bd_sources.main(SCRIPT_DIR + "recreate_bd.tcl", SCRIPT_DIR + "setup_products/flat_hdl_list.txt")
 
@@ -67,7 +73,7 @@ if __name__ == "__main__":
 
   os.system(
     "vivado -mode batch -source " +
-    TULIP+"tools/scripts/create_dab_project.tcl -tclargs " +
+    TULIP+"tulip_tools/scripts/create_dab_project.tcl -tclargs " +
     "--hdl_list " + SCRIPT_DIR + "setup_products/flat_hdl_list.txt " +
     "--bd_tcl " + SCRIPT_DIR + "recreate_bd.tcl " +
     "--proj_dir " + SCRIPT_DIR + "proj_dir/ " +

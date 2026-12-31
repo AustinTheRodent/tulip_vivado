@@ -52,14 +52,15 @@ if __name__ == "__main__":
   os.makedirs(SCRIPT_DIR + "setup_products/")
   make_gitignore(SCRIPT_DIR + "setup_products/")
 
-  if os.path.isdir(SCRIPT_DIR + "output_products/"):
-    remove_dir(SCRIPT_DIR + "output_products/")
-  os.makedirs(SCRIPT_DIR + "output_products/")
+  if not os.path.isdir(SCRIPT_DIR + "output_products/"):
+    os.makedirs(SCRIPT_DIR + "output_products/")
+    make_gitignore(SCRIPT_DIR + "output_products/")
+    #remove_dir(SCRIPT_DIR + "output_products/")
 
   if os.path.isdir(SCRIPT_DIR + "proj_dir/"):
     remove_dir(SCRIPT_DIR + "proj_dir/")
   os.makedirs(SCRIPT_DIR + "proj_dir/")
-   make_gitignore(SCRIPT_DIR + "proj_dir/")
+  make_gitignore(SCRIPT_DIR + "proj_dir/")
 
   flat_list = get_bd_sources.main(SCRIPT_DIR + "recreate_bd.tcl", SCRIPT_DIR + "setup_products/flat_hdl_list.txt")
 

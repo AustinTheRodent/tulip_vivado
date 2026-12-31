@@ -40,8 +40,8 @@ if __name__ == "__main__":
     remove_dir(SCRIPT_DIR + "setup_products/")
     remove_dir(SCRIPT_DIR + "proj_dir/")
     remove_dir(SCRIPT_DIR + ".Xil/")
-    os.system("find . -iname \"*.jou\" | xargs rm -f")
-    os.system("find . -iname \"*.log\" | xargs rm -f")
+    os.system("find \"" + SCRIPT_DIR + "\" -iname \"vivado*.jou\" -delete")
+    os.system("find \"" + SCRIPT_DIR + "\" -iname \"vivado*.log\" -delete")
     quit()
 
   sys.path.append(TULIP+"tulip_tools/scripts/")

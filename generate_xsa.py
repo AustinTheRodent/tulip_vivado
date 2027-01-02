@@ -79,6 +79,7 @@ if __name__ == "__main__":
 
   timestamp = datetime.now().strftime("%Y_%m_%d_%H_%M")
   os.makedirs(SCRIPT_DIR + "output_products/"+timestamp+"/")
+  os.system("cp " + SCRIPT_DIR + "recreate_bd.tcl " + SCRIPT_DIR + "output_products/" + timestamp + "/recreate_bd.tcl")
 
   os.system(
     "vivado -mode batch -source " +
@@ -88,4 +89,3 @@ if __name__ == "__main__":
     "--proj_dir " + SCRIPT_DIR + "proj_dir/ " +
     "--xdc " + SCRIPT_DIR + "dab_4_0_6_pinout.xdc --bitstream --xsa --xsa_file " + SCRIPT_DIR + "output_products/"+timestamp+"/"+timestamp+"_dab.xsa"
   )
-
